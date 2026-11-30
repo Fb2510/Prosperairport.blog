@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="landscape">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拉取代码连不上，怎样临时指定代理测试？ · 阿旺</title>
+<meta name="description" content="介绍 Windows 上 Git HTTPS 访问失败时的单次代理测试：核对本地 HTTP 端口，用 ls-remote 比较查询结果，并区分 SSH、URL 改写及私有仓库权限问题。">
+<meta name="keywords" content="Git代理,HTTPS连接失败,本地HTTP代理,临时代理测试">
+<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://prosperairport.blog/posts/daily-2026-11-30-01-git-https-temporary-local-proxy/">
+<meta property="og:title" content="拉取代码连不上，怎样临时指定代理测试？">
+<meta property="og:description" content="介绍 Windows 上 Git HTTPS 访问失败时的单次代理测试：核对本地 HTTP 端口，用 ls-remote 比较查询结果，并区分 SSH、URL 改写及私有仓库权限问题。">
+<meta property="og:url" content="https://prosperairport.blog/posts/daily-2026-11-30-01-git-https-temporary-local-proxy/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="阿旺">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://prosperairport.blog/assets/media/83618d47-92fd-4991-8b0d-d74e6020af5d.jpg"><meta property="og:image:alt" content="阿旺">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="拉取代码连不上，怎样临时指定代理测试？">
+<meta name="twitter:description" content="介绍 Windows 上 Git HTTPS 访问失败时的单次代理测试：核对本地 HTTP 端口，用 ls-remote 比较查询结果，并区分 SSH、URL 改写及私有仓库权限问题。">
+<meta name="twitter:image" content="https://prosperairport.blog/assets/media/83618d47-92fd-4991-8b0d-d74e6020af5d.jpg">
+<meta name="author" content="阿旺"><meta property="article:published_time" content="2026-11-30T09:04:14&#43;08:00"><meta property="article:modified_time" content="2026-11-30T09:04:16&#43;08:00"><meta property="article:tag" content="网络排障"><meta property="article:tag" content="翻墙">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://prosperairport.blog/posts/daily-2026-11-30-01-git-https-temporary-local-proxy/#article","@type":"BlogPosting","author":{"@type":"Person","name":"阿旺"},"dateModified":"2026-11-30T09:04:16+08:00","datePublished":"2026-11-30T09:04:14+08:00","description":"介绍 Windows 上 Git HTTPS 访问失败时的单次代理测试：核对本地 HTTP 端口，用 ls-remote 比较查询结果，并区分 SSH、URL 改写及私有仓库权限问题。","headline":"拉取代码连不上，怎样临时指定代理测试？","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://prosperairport.blog/posts/daily-2026-11-30-01-git-https-temporary-local-proxy/","@type":"WebPage"},"url":"https://prosperairport.blog/posts/daily-2026-11-30-01-git-https-temporary-local-proxy/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://prosperairport.blog/","name":"阿旺","position":1},{"@type":"ListItem","item":"https://prosperairport.blog/posts/daily-2026-11-30-01-git-https-temporary-local-proxy/","name":"拉取代码连不上，怎样临时指定代理测试？","position":2}]}]}</script>
+
+<script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
+<link rel="stylesheet" href="https://prosperairport.blog/assets/theme/style.css">
+<link rel="stylesheet" href="https://prosperairport.blog/assets/theme/advertisements.css">
+<link rel="stylesheet" href="https://prosperairport.blog/assets/theme/search.css"><script defer src="https://prosperairport.blog/assets/theme/search.js"></script>
+<link rel="stylesheet" href="https://prosperairport.blog/assets/theme/layouts.css"><link rel="stylesheet" href="https://prosperairport.blog/assets/theme/effects.css"><link rel="stylesheet" href="https://prosperairport.blog/assets/theme/skin.css">
+<link rel="stylesheet" href="https://prosperairport.blog/assets/theme/viewer.css">
+<link rel="stylesheet" href="https://prosperairport.blog/assets/theme/reader.css">
+<link rel="icon" href="https://prosperairport.blog/assets/media/83618d47-92fd-4991-8b0d-d74e6020af5d.jpg">
+<link rel="stylesheet" href="https://prosperairport.blog/assets/theme/artalk.css"><script defer src="https://prosperairport.blog/assets/theme/artalk.js"></script>
+<script defer src="https://prosperairport.blog/assets/theme/theme.js"></script>
+<script defer src="https://prosperairport.blog/assets/theme/reader.js"></script>
+<script defer src="https://prosperairport.blog/assets/theme/viewer.js"></script>
+<script defer src="https://prosperairport.blog/assets/theme/image-viewer.js"></script>
+
+<script defer src="https://prosperairport.blog/assets/theme/interactions.js"></script>
+
+<meta name="msvalidate.01" content="3D562902FFD6655EA5B649095B7D8365" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q3YZ8BC7G6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-Q3YZ8BC7G6');
+</script>
+
+<script defer src="https://prosperairport.blog/assets/xblog/google-analytics.js" data-xblog-google-analytics="G-Q3YZ8BC7G6" data-site-hosts="prosperairport.blog,www.prosperairport.blog"></script></head>
+
+<body class="reader-page theme-landscape article-page">
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="https://prosperairport.blog/"><img src="https://prosperairport.blog/assets/media/83618d47-92fd-4991-8b0d-d74e6020af5d.jpg" alt="" width="38" height="38"><span>阿旺</span></a>
+<nav id="site-navigation" aria-label="站点导航"><a href="https://prosperairport.blog/">首页</a></nav>
+<a class="search-toggle" href="https://prosperairport.blog/search/" data-open-dialog="search-dialog" aria-haspopup="dialog" aria-controls="search-dialog" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
+<button id="theme-mode" class="theme-toggle theme-cycle" type="button" aria-label="明暗模式：跟随系统，点击切换为明亮" title="跟随系统 · 点击切换为明亮">
+<svg class="theme-icon-system" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+<svg class="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8 8.5 8.5 0 1 0 20.2 15.5Z"/></svg>
+<svg class="theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
+<span id="theme-mode-status" class="visually-hidden" role="status" aria-live="polite"></span>
+<button id="menu-toggle" class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="打开菜单" title="打开菜单">
+<svg class="menu-icon-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+<svg class="menu-icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+</button>
+</div>
+</header>
+
+<div class="page-viewport article-viewport"><div class="page-scroll article-scroll">
+<main id="main" tabindex="-1" class="landscape-workspace theme-workspace theme-article">
+
+<nav class="breadcrumbs" aria-label="面包屑导航"><ol><li><a href="https://prosperairport.blog/">阿旺</a></li><li><span aria-current="page">拉取代码连不上，怎样临时指定代理测试？</span></li></ol></nav>
+
+
+<div class="landscape-reading"><div class="landscape-scenic-strip" aria-hidden="true">
+<svg class="landscape-scene" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle class="landscape-sun" cx="1100" cy="92" r="40" fill="var(--sun)"/>
+<path d="M0 246 160 149 263 210 465 65 628 189 810 96 993 211 1199 82 1440 212v148H0Z" fill="var(--mountain-far)"/>
+<path d="m0 278 167-49 154 51 267-125 148 113 178-71 153 77 150-133 223 125v94H0Z" fill="var(--mountain-mid)"/>
+<path d="M0 302c164-66 246 18 374-16s237 38 369 12 292-30 383 2 212-31 314-20v80H0Z" fill="var(--mountain-near)"/>
+<path d="M804 298c-77 5-60 17 14 17s77 16-50 19-138 23-80 26" fill="none" stroke="var(--river)" stroke-width="5" opacity=".7"/>
+<path d="m974 97 12-5 12 5m20-13 9-4 9 4" fill="none" stroke="var(--mountain-mid)" stroke-width="2"/>
+</svg></div><div class="landscape-journal">
+<article data-pagefind-body>
+<header class="article-header">
+<div class="eyebrow" data-pagefind-ignore>
+行走与记述</div>
+<h1 data-pagefind-meta="title">拉取代码连不上，怎样临时指定代理测试？</h1>
+<div class="metadata" data-pagefind-ignore><span>阿旺</span><time datetime="2026-11-30T09:04:14&#43;08:00">2026-11-30</time><span><span id="page-views">—</span> 次阅读</span></div>
+<div class="chips" data-pagefind-ignore><a href="https://prosperairport.blog/categories/proxy-client-guides/">客户端教程</a></div>
+</header>
+<div class="prose"><p>浏览器已经能通过代理访问网站，拉取代码却连接失败，可以先给一条 Git 命令临时提供本地代理地址，再与原来的访问结果比较。这样能核对 Git 的访问入口，不必一开始就改全局配置。</p>
+<p>本文适用于 Windows 电脑上已安装 Git、代理客户端也运行在同一台电脑，并准备访问 HTTPS 仓库的场景。示例使用本机不要求另填认证信息的 HTTP 代理入口；其他环境或需要代理认证时，应先核对各自的连接要求。</p>
+<h2 id="heading">先确认命令可用，地址也选对</h2>
+<p>打开“命令提示符”，输入：</p>
+<pre><code class="language-text">git --version
+</code></pre>
+<p>看到版本号后再继续。若提示找不到命令，先确认安装与命令行环境。Windows 可使用 <a href="https://gitforwindows.org/">Git for Windows 项目提供的工具</a>；本文不要求为了测试更换现有安装（2026 年 11 月 30 日核对）。</p>
+<p>仓库地址也要分清：<code>https://...</code> 与 <code>git@...</code> 这类 SSH 地址是不同连接方式，本文的 HTTP 代理参数用于前一种场景。GitHub 官方文档列出了这两类地址的区别。<a href="https://docs.github.com/en/get-started/git-basics/about-remote-repositories">查看远程仓库地址说明</a>（2026 年 11 月 30 日核对）。</p>
+<h2 id="-http-">找到客户端真正提供的 HTTP 入口</h2>
+<p>在代理客户端的配置或说明中，确认 HTTP 代理端口，或同时支持 HTTP 的混合端口。端口就是程序接收这类连接的入口编号。</p>
+<p>以采用 Mihomo 的客户端为例，官方文档说明混合端口同时支持 HTTP(S) 和 SOCKS5。具体端口以自己的配置为准，不能把文档中的示例数值当作固定值。<a href="https://wiki.metacubex.one/config/inbound/port/">查看代理端口说明</a>（2026 年 11 月 30 日核对）。</p>
+<p>下面的代理地址 <code>http://127.0.0.1:7890</code> 是示例：<code>127.0.0.1</code> 用于本机入口，<code>7890</code> 必须替换成自己核对过的 HTTP 或混合端口。它不是机场节点的服务器地址，也不是客户端管理面板的控制端口。</p>
+<p>保持客户端运行，固定当前节点，先不切换网络或代理模式。</p>
+<h2 id="heading-1">用同一个公共仓库做两次查询</h2>
+<p>示例选用 <a href="https://github.com/git/git">Git 项目的公开源码镜像</a>。先沿用现有设置执行：</p>
+<pre><code class="language-text">git ls-remote https://github.com/git/git.git HEAD
+</code></pre>
+<p>记下它是返回结果，还是出现连接错误，把它记为“现有设置下的结果”。</p>
+<p><code>ls-remote</code> 用于查询远程仓库的引用及对应对象 ID。可以把这里的对象 ID 理解为代码版本的标识。示例只查询 <code>HEAD</code>，不会克隆完整代码，也不执行推送。<a href="https://git-scm.com/docs/git-ls-remote">查看 ls-remote 说明</a>（2026 年 11 月 30 日核对）。</p>
+<p>然后使用核对过的本地端口再查一次。以下仍是示例命令，先替换 <code>7890</code>：</p>
+<pre><code class="language-text">git -c http.proxy=http://127.0.0.1:7890 ls-remote https://github.com/git/git.git HEAD
+</code></pre>
+<p><code>http.proxy</code> 是 Git 的 HTTP 代理配置项；<code>-c</code> 将配置值传给此次命令，不把这个代理地址写进全局配置文件。<a href="https://git-scm.com/docs/git-config">HTTP 代理配置说明</a>、<a href="https://git-scm.com/docs/git">单次配置参数说明</a>（2026 年 11 月 30 日核对）。</p>
+<p>示例中的仓库使用 HTTPS，本地代理入口使用 HTTP，两处协议描述的是不同连接。应按客户端实际提供的入口填写代理地址。</p>
+<p>若客户端有连接记录，同时观察这次查询是否出现，以及它实际选择了哪个出口。仅仅把参数写进命令，还需要结合访问结果确认效果。</p>
+<h2 id="heading-2">按结果继续核对</h2>
+<table>
+<thead>
+<tr>
+<th>两次查询的结果</th>
+<th>下一步重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原命令失败，临时指定代理后返回对象 ID 与 HEAD</td>
+<td>核对原有 Git 代理设置及本地入口，保留这组差异</td>
+</tr>
+<tr>
+<td>提示无法连接本地地址或连接被拒绝</td>
+<td>检查客户端是否运行、地址与端口是否对应</td>
+</tr>
+<tr>
+<td>已进入客户端，但仍出现远端错误</td>
+<td>结合实际出口、完整错误类型与目标服务继续查</td>
+</tr>
+<tr>
+<td>两次都成功，原来的私有仓库仍失败</td>
+<td>回到那个仓库的地址、权限和具体操作核对</td>
+</tr>
+</tbody>
+</table>
+<p>公共仓库查询成功，只说明这次能读取它的引用，不能证明私有仓库授权或后续推送也正常。表格同样只是缩小范围的线索。</p>
+<h2 id="heading-3">地址被改写、设置仍有干扰时怎么办？</h2>
+<p>已有 Git 配置可能按网址设置不同参数，也可能把仓库地址改写为另一种地址。怀疑实际连接方式不符合预期时，可以对同一个示例地址执行：</p>
+<pre><code class="language-text">git ls-remote --get-url https://github.com/git/git.git
+</code></pre>
+<p>官方说明，<code>--get-url</code> 会考虑 <code>insteadOf</code> 地址改写规则，展开地址后退出，不连接远端。若输出已变成 SSH 地址，就先查既有改写配置，再讨论本文的 HTTPS 代理测试。按网址匹配的 HTTP 设置也需要一并核对。<a href="https://git-scm.com/docs/git-ls-remote">地址展开参数</a>、<a href="https://git-scm.com/docs/git-config">网址专用配置规则</a>（2026 年 11 月 30 日核对）。</p>
+<p>测试结束后，下一次不带这段 <code>-c http.proxy=...</code> 参数的命令，继续使用原有配置。准备长期设置时，先确认需要作用于哪个仓库或哪些地址，再保留对应配置，不必为了这次对照清空全部设置。</p>
+<p>求助时提供 Git 与代理客户端版本、本地端口类型、两次查询的错误或成功情况，以及可确认的连接记录。分享前遮住带凭据的地址、账号令牌和订阅信息。</p>
+<p>资料核对日期：2026 年 11 月 30 日。本文依据项目官方文档整理，未通过具体机场执行上述访问测试。</p>
+</div>
+<div class="article-likes" data-pagefind-ignore>
+<button id="page-like" class="like-button" type="button" aria-pressed="false" aria-describedby="page-like-message" disabled>
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+<span id="page-like-label">点赞</span><span id="page-like-count">—</span>
+</button><p id="page-like-message" role="status"></p>
+</div>
+<div class="article-tags" data-pagefind-ignore><a href="https://prosperairport.blog/tags/network-troubleshooting/"># 网络排障</a><a href="https://prosperairport.blog/tags/proxy-access/"># 翻墙</a></div>
+<nav class="pagination" aria-label="相邻文章" data-pagefind-ignore><a href="https://prosperairport.blog/posts/%E6%9C%BA%E5%9C%BA%E8%AF%84%E6%B5%8B%E4%B8%8E%E6%8E%A8%E8%8D%90/">← 上一篇</a><a href="https://prosperairport.blog/posts/daily-2026-11-29-01-router-plan-device-limit-count/">下一篇 →</a></nav>
+<section class="comments-section" data-pagefind-ignore><h2>评论</h2><div id="comments"></div></section>
+</article>
+</div><div class="article-rail">
+<aside class="toc"><div>本篇目录</div><nav aria-label="文章目录"><a class="level-2" href="#heading">先确认命令可用，地址也选对</a><a class="level-2" href="#-http-">找到客户端真正提供的 HTTP 入口</a><a class="level-2" href="#heading-1">用同一个公共仓库做两次查询</a><a class="level-2" href="#heading-2">按结果继续核对</a><a class="level-2" href="#heading-3">地址被改写、设置仍有干扰时怎么办？</a></nav></aside>
+</div></div>
+
+</main>
+</div>
+<button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden>
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M12 20V8m-5 5 5-5 5 5"/></svg>
+</button>
+</div>
+
+<footer class="site-footer">
+<nav class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://goflybit.com/#/register?code=VDhOlcf4" target="_blank" rel="noopener noreferrer">FlyBit机场</a><a href="https://home.99ba2026.best/#/register?code=lsE7jbti" target="_blank" rel="noopener noreferrer">99吧</a><a href="https://t.me/oldsix985" target="_blank" rel="noopener noreferrer">Telegram联系我</a></nav>
+<span>© 2026阿旺的博客</span>
+</footer>
+
+
+
+<dialog id="search-dialog" class="reader-dialog site-search" aria-labelledby="search-title" data-reader-dialog data-pagefind-ignore>
+<header class="reader-dialog-header"><h2 id="search-title">搜索文章</h2><button class="dialog-close" type="button" data-close-dialog aria-label="关闭搜索" title="关闭搜索">×</button></header>
+<div class="reader-dialog-body">
+
+<div id="site-search-ui" data-module="https://prosperairport.blog/pagefind/pagefind-component-ui.js" data-stylesheet="https://prosperairport.blog/pagefind/pagefind-component-ui.css" hidden>
+
+<pagefind-config bundle-path="https://prosperairport.blog/pagefind/" base-url="https://prosperairport.blog/" lang="zh-cn" no-worker></pagefind-config>
+<pagefind-input placeholder="搜索文章标题或正文"></pagefind-input>
+<pagefind-summary></pagefind-summary>
+<pagefind-results></pagefind-results>
+</div>
+<p id="search-status" class="search-status" role="status">正在加载搜索…</p>
+<button id="search-retry" class="button" type="button" hidden>重新加载</button>
+
+</div>
+</dialog>
+
+<script id="blog-comments-config" type="application/json">{"comments":true,"likes":true,"locale":"zh-CN","pageKey":"/p/4b723d4f-4fc9-4799-9479-6f3913c5a01a/","pageTitle":"拉取代码连不上，怎样临时指定代理测试？","server":"https://upfqpobmiewm.sealosgzg.site","site":"xblog-307c7cfb-e43f-427e-96be-62becaa676a8","views":true,"viewsBase":0}</script>
+
+</body>
+</html>
