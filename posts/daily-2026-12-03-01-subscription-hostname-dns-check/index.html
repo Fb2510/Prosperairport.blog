@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="landscape">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>订阅更新提示域名解析失败，先查哪一段？ · 阿旺</title>
+<meta name="description" content="订阅更新提示域名解析失败怎么办？先提取实际报错域名，在 Windows 11 分别查询 A 与 AAAA，区分查询超时、域名不存在和没有记录，并核对客户端更新结果。">
+<meta name="keywords" content="订阅更新失败,域名解析失败,nslookup,DNS排障">
+<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://prosperairport.blog/posts/daily-2026-12-03-01-subscription-hostname-dns-check/">
+<meta property="og:title" content="订阅更新提示域名解析失败，先查哪一段？">
+<meta property="og:description" content="订阅更新提示域名解析失败怎么办？先提取实际报错域名，在 Windows 11 分别查询 A 与 AAAA，区分查询超时、域名不存在和没有记录，并核对客户端更新结果。">
+<meta property="og:url" content="https://prosperairport.blog/posts/daily-2026-12-03-01-subscription-hostname-dns-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="阿旺">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://prosperairport.blog/assets/media/83618d47-92fd-4991-8b0d-d74e6020af5d.jpg"><meta property="og:image:alt" content="阿旺">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="订阅更新提示域名解析失败，先查哪一段？">
+<meta name="twitter:description" content="订阅更新提示域名解析失败怎么办？先提取实际报错域名，在 Windows 11 分别查询 A 与 AAAA，区分查询超时、域名不存在和没有记录，并核对客户端更新结果。">
+<meta name="twitter:image" content="https://prosperairport.blog/assets/media/83618d47-92fd-4991-8b0d-d74e6020af5d.jpg">
+<meta name="author" content="阿旺"><meta property="article:published_time" content="2026-12-03T10:05:39&#43;08:00"><meta property="article:modified_time" content="2026-12-03T10:05:41&#43;08:00"><meta property="article:tag" content="Clash"><meta property="article:tag" content="网络排障">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://prosperairport.blog/posts/daily-2026-12-03-01-subscription-hostname-dns-check/#article","@type":"BlogPosting","author":{"@type":"Person","name":"阿旺"},"dateModified":"2026-12-03T10:05:41+08:00","datePublished":"2026-12-03T10:05:39+08:00","description":"订阅更新提示域名解析失败怎么办？先提取实际报错域名，在 Windows 11 分别查询 A 与 AAAA，区分查询超时、域名不存在和没有记录，并核对客户端更新结果。","headline":"订阅更新提示域名解析失败，先查哪一段？","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://prosperairport.blog/posts/daily-2026-12-03-01-subscription-hostname-dns-check/","@type":"WebPage"},"url":"https://prosperairport.blog/posts/daily-2026-12-03-01-subscription-hostname-dns-check/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://prosperairport.blog/","name":"阿旺","position":1},{"@type":"ListItem","item":"https://prosperairport.blog/posts/daily-2026-12-03-01-subscription-hostname-dns-check/","name":"订阅更新提示域名解析失败，先查哪一段？","position":2}]}]}</script>
+
+<script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
+<link rel="stylesheet" href="https://prosperairport.blog/assets/theme/style.css">
+<link rel="stylesheet" href="https://prosperairport.blog/assets/theme/advertisements.css">
+<link rel="stylesheet" href="https://prosperairport.blog/assets/theme/search.css"><script defer src="https://prosperairport.blog/assets/theme/search.js"></script>
+<link rel="stylesheet" href="https://prosperairport.blog/assets/theme/layouts.css"><link rel="stylesheet" href="https://prosperairport.blog/assets/theme/effects.css"><link rel="stylesheet" href="https://prosperairport.blog/assets/theme/skin.css">
+<link rel="stylesheet" href="https://prosperairport.blog/assets/theme/viewer.css">
+<link rel="stylesheet" href="https://prosperairport.blog/assets/theme/reader.css">
+<link rel="icon" href="https://prosperairport.blog/assets/media/83618d47-92fd-4991-8b0d-d74e6020af5d.jpg">
+<link rel="stylesheet" href="https://prosperairport.blog/assets/theme/artalk.css"><script defer src="https://prosperairport.blog/assets/theme/artalk.js"></script>
+<script defer src="https://prosperairport.blog/assets/theme/theme.js"></script>
+<script defer src="https://prosperairport.blog/assets/theme/reader.js"></script>
+<script defer src="https://prosperairport.blog/assets/theme/viewer.js"></script>
+<script defer src="https://prosperairport.blog/assets/theme/image-viewer.js"></script>
+
+<script defer src="https://prosperairport.blog/assets/theme/interactions.js"></script>
+
+<meta name="msvalidate.01" content="3D562902FFD6655EA5B649095B7D8365" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q3YZ8BC7G6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-Q3YZ8BC7G6');
+</script>
+
+<script defer src="https://prosperairport.blog/assets/xblog/google-analytics.js" data-xblog-google-analytics="G-Q3YZ8BC7G6" data-site-hosts="prosperairport.blog,www.prosperairport.blog"></script></head>
+
+<body class="reader-page theme-landscape article-page">
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="https://prosperairport.blog/"><img src="https://prosperairport.blog/assets/media/83618d47-92fd-4991-8b0d-d74e6020af5d.jpg" alt="" width="38" height="38"><span>阿旺</span></a>
+<nav id="site-navigation" aria-label="站点导航"><a href="https://prosperairport.blog/">首页</a></nav>
+<a class="search-toggle" href="https://prosperairport.blog/search/" data-open-dialog="search-dialog" aria-haspopup="dialog" aria-controls="search-dialog" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
+<button id="theme-mode" class="theme-toggle theme-cycle" type="button" aria-label="明暗模式：跟随系统，点击切换为明亮" title="跟随系统 · 点击切换为明亮">
+<svg class="theme-icon-system" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+<svg class="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8 8.5 8.5 0 1 0 20.2 15.5Z"/></svg>
+<svg class="theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
+<span id="theme-mode-status" class="visually-hidden" role="status" aria-live="polite"></span>
+<button id="menu-toggle" class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="打开菜单" title="打开菜单">
+<svg class="menu-icon-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+<svg class="menu-icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+</button>
+</div>
+</header>
+
+<div class="page-viewport article-viewport"><div class="page-scroll article-scroll">
+<main id="main" tabindex="-1" class="landscape-workspace theme-workspace theme-article">
+
+<nav class="breadcrumbs" aria-label="面包屑导航"><ol><li><a href="https://prosperairport.blog/">阿旺</a></li><li><span aria-current="page">订阅更新提示域名解析失败，先查哪一段？</span></li></ol></nav>
+
+
+<div class="landscape-reading"><div class="landscape-scenic-strip" aria-hidden="true">
+<svg class="landscape-scene" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle class="landscape-sun" cx="1100" cy="92" r="40" fill="var(--sun)"/>
+<path d="M0 246 160 149 263 210 465 65 628 189 810 96 993 211 1199 82 1440 212v148H0Z" fill="var(--mountain-far)"/>
+<path d="m0 278 167-49 154 51 267-125 148 113 178-71 153 77 150-133 223 125v94H0Z" fill="var(--mountain-mid)"/>
+<path d="M0 302c164-66 246 18 374-16s237 38 369 12 292-30 383 2 212-31 314-20v80H0Z" fill="var(--mountain-near)"/>
+<path d="M804 298c-77 5-60 17 14 17s77 16-50 19-138 23-80 26" fill="none" stroke="var(--river)" stroke-width="5" opacity=".7"/>
+<path d="m974 97 12-5 12 5m20-13 9-4 9 4" fill="none" stroke="var(--mountain-mid)" stroke-width="2"/>
+</svg></div><div class="landscape-journal">
+<article data-pagefind-body>
+<header class="article-header">
+<div class="eyebrow" data-pagefind-ignore>
+行走与记述</div>
+<h1 data-pagefind-meta="title">订阅更新提示域名解析失败，先查哪一段？</h1>
+<div class="metadata" data-pagefind-ignore><span>阿旺</span><time datetime="2026-12-03T10:05:39&#43;08:00">2026-12-03</time><span><span id="page-views">—</span> 次阅读</span></div>
+<div class="chips" data-pagefind-ignore><a href="https://prosperairport.blog/categories/proxy-client-guides/">客户端教程</a></div>
+</header>
+<div class="prose"><p>订阅更新提示“域名解析失败”时，先找出错误里查不到的那个域名，再检查它能否得到地址。订阅下载入口和代理节点可能使用不同域名；只换节点，未必能解决下载入口的解析问题。</p>
+<p>DNS 可以理解成把域名查成地址的服务。本文以 Windows 11 为例，用系统自带的查询命令缩小范围，再回到客户端验证更新结果。</p>
+<h2 id="heading">先确认：查不到的是哪个地址</h2>
+<p>打开这一次更新失败的详情或日志，记下发生时间、完整错误文字和涉及的域名。不要仅凭“更新失败”四个字就认定是 DNS 故障。</p>
+<p>对照正在更新的订阅来源，分清两种情况：</p>
+<ul>
+<li>错误中的域名属于订阅下载入口，先检查这个入口的解析。</li>
+<li>错误中的域名属于代理节点，或另一项资源下载，按实际报错对象检查。看不出对应关系时，保留错误信息，向客户端维护者或服务商确认。</li>
+</ul>
+<p>下面是虚构的订阅地址示例，不提供实际服务：</p>
+<pre><code class="language-text">https://sub.example.com/subscribe?token=EXAMPLE
+</code></pre>
+<p>用于查询的域名只有 <code>sub.example.com</code>，不包括 <code>https://</code>、后面的路径和令牌。<code>example.com</code> 是 IANA 为文档保留的示例域名，不能用这个示例判断自己的订阅是否正常。<a href="https://www.iana.org/help/example-domains">IANA 示例域名说明</a></p>
+<p>实际操作时从自己的订阅地址中取出域名即可。完整订阅链接可能带有使用凭据，不必粘贴到在线检测网站，也不必公开给别人。</p>
+<h2 id="heading-1">在同一台电脑上，分别查两类地址</h2>
+<p>在开始菜单搜索并打开“命令提示符”。下面两行是示例命令，先把 <code>sub.example.com</code> 换成刚才确认的实际域名，再逐行运行：</p>
+<pre><code class="language-text">nslookup -type=A sub.example.com.
+nslookup -type=AAAA sub.example.com.
+</code></pre>
+<p><code>A</code> 查询 IPv4 地址，<code>AAAA</code> 查询 IPv6 地址。末尾的点表示完整域名，可以避免受本地搜索后缀影响。命令没有指定第二个服务器参数，会向默认 DNS 服务器发起查询。Windows 11 的适用范围、参数和完整域名写法可在 <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup">Microsoft 的 nslookup 文档</a>中核对。</p>
+<p>读输出时，分开看这两部分：</p>
+<ul>
+<li>开头的“服务器／Server”和“Address”表示这次询问的 DNS 服务器。</li>
+<li>后面的目标名称及对应地址，才是对所查询域名的回答。</li>
+</ul>
+<p>只看到开头的 DNS 服务器地址，还不能记为“订阅域名已经查到”。同时保留两条命令的结果，避免只看其中一条。</p>
+<h2 id="heading-2">按回答继续查，别把所有失败都算成域名失效</h2>
+<table>
+<thead>
+<tr>
+<th>看到的结果</th>
+<th>可以怎样理解</th>
+<th>接着检查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目标域名有地址回答</td>
+<td>这一次查询拿到了地址</td>
+<td>回到客户端重试一次，记录新的错误</td>
+</tr>
+<tr>
+<td>一类地址有回答，另一类没有记录</td>
+<td>两类查询的结果不同</td>
+<td>保留各自结果，不能只凭缺少一类记录就判断域名不存在</td>
+</tr>
+<tr>
+<td>Nonexistent domain，或明确的名称不存在回答</td>
+<td>本次 DNS 回答认为该名称不存在</td>
+<td>核对域名拼写、订阅来源与服务商当前提供的入口</td>
+</tr>
+<tr>
+<td>timed out</td>
+<td>查询等待超时</td>
+<td>检查当前连接到所用 DNS 服务的路径，再做对照</td>
+</tr>
+<tr>
+<td>Server failure 或 Refused</td>
+<td>DNS 服务处理失败或拒绝请求</td>
+<td>记录原始错误及所询问的服务器，继续查解析服务这一段</td>
+</tr>
+</tbody>
+</table>
+<p>“没有所查询类型的记录”与“域名不存在”在 <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup">Microsoft 的错误说明</a>中是不同情况。DNS 标准也分别定义了服务器处理失败、名称不存在和拒绝操作，不能把这些结果一律解释成服务商停服。<a href="https://www.rfc-editor.org/rfc/rfc1035.html#section-4.1.1">DNS 响应码定义</a></p>
+<p>若要比较家庭 Wi-Fi 和另一条可用连接，尽量用同一台电脑、同一个域名、同样的命令，记下每次的代理开关状态和 DNS 服务器地址。这个对照用于找差异，不能单凭一次成功就给某个 DNS 或机场作稳定性保证。</p>
+<h2 id="heading-3">命令能查到，客户端为什么还报错</h2>
+<p>命令的查询结果只能说明这次查询的情况，仍需核对客户端更新时采用的解析方式和连接路径。</p>
+<p>例如，Mihomo 有自己的 DNS 配置，其中 <code>proxy-server-nameserver</code> 专门用于解析代理节点的域名。它不能直接等同于所有客户端界面的订阅下载设置；具体由哪个组件下载订阅，要结合所用客户端的文档和错误详情判断。<a href="https://wiki.metacubex.one/config/dns/#proxy-server-nameserver">Mihomo 的节点域名解析说明</a></p>
+<p>这时优先对照两件事：错误里的域名是否与刚查的一致；更新失败是否发生在同一次、同样的连接条件下。如果错误变成连接超时、证书错误或 HTTP 状态码，就按新错误继续排查，不再只围绕“查不到域名”打转。</p>
+<h2 id="heading-4">最后用一次实际更新收尾</h2>
+<p>保留原有配置，选择正在使用的那份订阅手动更新一次，查看成功提示与更新时间。若失败，记录这次新的错误；若成功，再确认需要的节点列表是否已加载，并测试平时使用的代理访问。</p>
+<p>求助时提供客户端名称与版本、发生时间、出错域名、两类查询结果，以及更新后的实际提示。遮住订阅令牌、节点密码和账户资料。这样可以把“入口查不到地址”和“地址查到了但后续连接失败”分开处理。</p>
+<p>资料核对日期：2026 年 12 月 3 日。</p>
+</div>
+<div class="article-likes" data-pagefind-ignore>
+<button id="page-like" class="like-button" type="button" aria-pressed="false" aria-describedby="page-like-message" disabled>
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+<span id="page-like-label">点赞</span><span id="page-like-count">—</span>
+</button><p id="page-like-message" role="status"></p>
+</div>
+<div class="article-tags" data-pagefind-ignore><a href="https://prosperairport.blog/tags/clash/"># Clash</a><a href="https://prosperairport.blog/tags/network-troubleshooting/"># 网络排障</a></div>
+<nav class="pagination" aria-label="相邻文章" data-pagefind-ignore><a href="https://prosperairport.blog/posts/%E6%9C%BA%E5%9C%BA%E8%AF%84%E6%B5%8B%E4%B8%8E%E6%8E%A8%E8%8D%90/">← 上一篇</a><a href="https://prosperairport.blog/posts/daily-2026-12-01-01-router-memory-available-cache/">下一篇 →</a></nav>
+<section class="comments-section" data-pagefind-ignore><h2>评论</h2><div id="comments"></div></section>
+</article>
+</div><div class="article-rail">
+<aside class="toc"><div>本篇目录</div><nav aria-label="文章目录"><a class="level-2" href="#heading">先确认：查不到的是哪个地址</a><a class="level-2" href="#heading-1">在同一台电脑上，分别查两类地址</a><a class="level-2" href="#heading-2">按回答继续查，别把所有失败都算成域名失效</a><a class="level-2" href="#heading-3">命令能查到，客户端为什么还报错</a><a class="level-2" href="#heading-4">最后用一次实际更新收尾</a></nav></aside>
+</div></div>
+
+</main>
+</div>
+<button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden>
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M12 20V8m-5 5 5-5 5 5"/></svg>
+</button>
+</div>
+
+<footer class="site-footer">
+<nav class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://goflybit.com/#/register?code=VDhOlcf4" target="_blank" rel="noopener noreferrer">FlyBit机场</a><a href="https://home.99ba2026.best/#/register?code=lsE7jbti" target="_blank" rel="noopener noreferrer">99吧</a><a href="https://t.me/oldsix985" target="_blank" rel="noopener noreferrer">Telegram联系我</a></nav>
+<span>© 2026阿旺的博客</span>
+</footer>
+
+
+
+<dialog id="search-dialog" class="reader-dialog site-search" aria-labelledby="search-title" data-reader-dialog data-pagefind-ignore>
+<header class="reader-dialog-header"><h2 id="search-title">搜索文章</h2><button class="dialog-close" type="button" data-close-dialog aria-label="关闭搜索" title="关闭搜索">×</button></header>
+<div class="reader-dialog-body">
+
+<div id="site-search-ui" data-module="https://prosperairport.blog/pagefind/pagefind-component-ui.js" data-stylesheet="https://prosperairport.blog/pagefind/pagefind-component-ui.css" hidden>
+
+<pagefind-config bundle-path="https://prosperairport.blog/pagefind/" base-url="https://prosperairport.blog/" lang="zh-cn" no-worker></pagefind-config>
+<pagefind-input placeholder="搜索文章标题或正文"></pagefind-input>
+<pagefind-summary></pagefind-summary>
+<pagefind-results></pagefind-results>
+</div>
+<p id="search-status" class="search-status" role="status">正在加载搜索…</p>
+<button id="search-retry" class="button" type="button" hidden>重新加载</button>
+
+</div>
+</dialog>
+
+<script id="blog-comments-config" type="application/json">{"comments":true,"likes":true,"locale":"zh-CN","pageKey":"/p/ca1381bb-2d5a-481d-bc44-6b8a40f0f4cf/","pageTitle":"订阅更新提示域名解析失败，先查哪一段？","server":"https://upfqpobmiewm.sealosgzg.site","site":"xblog-307c7cfb-e43f-427e-96be-62becaa676a8","views":true,"viewsBase":0}</script>
+
+</body>
+</html>
