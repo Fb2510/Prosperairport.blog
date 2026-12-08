@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="阿旺分享机场推荐和风险记录，Clash 和 Shadowrocket 客户端等故障排查">
 <meta name="twitter:image" content="https://prosperairport.blog/assets/media/83618d47-92fd-4991-8b0d-d74e6020af5d.jpg">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://prosperairport.blog/tags/clash/#collection","@type":"CollectionPage","description":"阿旺分享机场推荐和风险记录，Clash 和 Shadowrocket 客户端等故障排查","inLanguage":"zh-CN","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","name":"更新订阅后，自定义规则为什么又没了？","position":1,"url":"https://prosperairport.blog/posts/daily-2026-12-05-01-custom-rules-survive-subscription-update/"},{"@type":"ListItem","name":"订阅更新提示域名解析失败，先查哪一段？","position":2,"url":"https://prosperairport.blog/posts/daily-2026-12-03-01-subscription-hostname-dns-check/"},{"@type":"ListItem","name":"配置提示「proxy not found」，该改哪一处？","position":3,"url":"https://prosperairport.blog/posts/daily-2026-11-26-01-rule-proxy-name-not-found/"},{"@type":"ListItem","name":"TUN 一打开就报权限错误，先查哪里？","position":4,"url":"https://prosperairport.blog/posts/daily-2026-11-22-01-windows-tun-service-permission/"},{"@type":"ListItem","name":"切换节点后还是旧 IP，怎样确认换成功？","position":5,"url":"https://prosperairport.blog/posts/daily-2026-11-18-01-node-switch-existing-connections/"},{"@type":"ListItem","name":"群里发来的代理安装包，怎样核对？","position":6,"url":"https://prosperairport.blog/posts/daily-2026-11-14-01-verify-proxy-installer-sha256/"},{"@type":"ListItem","name":"代理提示 407，该填哪个账号？","position":7,"url":"https://prosperairport.blog/posts/daily-2026-11-13-01-proxy-407-authentication-check/"},{"@type":"ListItem","name":"代理启动提示端口被占用，怎么找到占用程序？","position":8,"url":"https://prosperairport.blog/posts/daily-2026-11-11-01-windows-proxy-port-in-use/"},{"@type":"ListItem","name":"测速一直超时，网页却正常：先查测试地址","position":9,"url":"https://prosperairport.blog/posts/daily-2026-11-07-01-latency-test-timeout-but-browsing-works/"},{"@type":"ListItem","name":"切到直连后，为什么客户端里还有访问记录？","position":10,"url":"https://prosperairport.blog/posts/daily-2026-11-03-01-direct-mode-still-shows-connections/"}]},"name":"Clash","url":"https://prosperairport.blog/tags/clash/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://prosperairport.blog/","name":"阿旺","position":1},{"@type":"ListItem","item":"https://prosperairport.blog/tags/clash/","name":"Clash","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://prosperairport.blog/tags/clash/#collection","@type":"CollectionPage","description":"阿旺分享机场推荐和风险记录，Clash 和 Shadowrocket 客户端等故障排查","inLanguage":"zh-CN","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","name":"规则集解析失败，先核对哪两项？","position":1,"url":"https://prosperairport.blog/posts/daily-2026-12-08-01-rule-provider-behavior-format-check/"},{"@type":"ListItem","name":"更新订阅后，自定义规则为什么又没了？","position":2,"url":"https://prosperairport.blog/posts/daily-2026-12-05-01-custom-rules-survive-subscription-update/"},{"@type":"ListItem","name":"订阅更新提示域名解析失败，先查哪一段？","position":3,"url":"https://prosperairport.blog/posts/daily-2026-12-03-01-subscription-hostname-dns-check/"},{"@type":"ListItem","name":"配置提示「proxy not found」，该改哪一处？","position":4,"url":"https://prosperairport.blog/posts/daily-2026-11-26-01-rule-proxy-name-not-found/"},{"@type":"ListItem","name":"TUN 一打开就报权限错误，先查哪里？","position":5,"url":"https://prosperairport.blog/posts/daily-2026-11-22-01-windows-tun-service-permission/"},{"@type":"ListItem","name":"切换节点后还是旧 IP，怎样确认换成功？","position":6,"url":"https://prosperairport.blog/posts/daily-2026-11-18-01-node-switch-existing-connections/"},{"@type":"ListItem","name":"群里发来的代理安装包，怎样核对？","position":7,"url":"https://prosperairport.blog/posts/daily-2026-11-14-01-verify-proxy-installer-sha256/"},{"@type":"ListItem","name":"代理提示 407，该填哪个账号？","position":8,"url":"https://prosperairport.blog/posts/daily-2026-11-13-01-proxy-407-authentication-check/"},{"@type":"ListItem","name":"代理启动提示端口被占用，怎么找到占用程序？","position":9,"url":"https://prosperairport.blog/posts/daily-2026-11-11-01-windows-proxy-port-in-use/"},{"@type":"ListItem","name":"测速一直超时，网页却正常：先查测试地址","position":10,"url":"https://prosperairport.blog/posts/daily-2026-11-07-01-latency-test-timeout-but-browsing-works/"}]},"name":"Clash","url":"https://prosperairport.blog/tags/clash/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://prosperairport.blog/","name":"阿旺","position":1},{"@type":"ListItem","item":"https://prosperairport.blog/tags/clash/","name":"Clash","position":2}]}]}</script>
 
 <script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
 <link rel="stylesheet" href="https://prosperairport.blog/assets/theme/style.css">
@@ -89,6 +89,25 @@
 <span class="theme-list-count">本页 10 篇</span>
 </div>
 <section class="article-list landscape-entries" aria-label="文章列表"><article class="article-card landscape-entry">
+<div class="trail-waypoint" aria-hidden="true">
+<span class="card-index">
+</span>
+</div>
+<div class="trail-story">
+<div class="entry-categories"><a class="card-category" href="https://prosperairport.blog/categories/proxy-client-guides/">客户端教程</a></div>
+<h2>
+<a href="https://prosperairport.blog/posts/daily-2026-12-08-01-rule-provider-behavior-format-check/">规则集解析失败，先核对哪两项？</a></h2>
+<p class="card-summary">规则集更新后报解析错误，先对照 behavior、format 与文件内容。通过 domain、classical 的 YAML 片段和纯文本示例，分清集合内容、文件格式与出口引用，再验证加载和实际分流。</p>
+<div class="trail-footer">
+<div class="card-meta">
+<span>阿旺</span>
+<time datetime="2026-12-08T09:08:59&#43;08:00">2026-12-08</time>
+</div>
+<a class="read-more" href="https://prosperairport.blog/posts/daily-2026-12-08-01-rule-provider-behavior-format-check/" aria-label="阅读规则集解析失败，先核对哪两项？">继续行读 <span aria-hidden="true">↗</span>
+</a>
+</div>
+</div>
+</article><article class="article-card landscape-entry">
 <div class="trail-waypoint" aria-hidden="true">
 <span class="card-index">
 </span>
@@ -256,25 +275,6 @@
 <time datetime="2026-11-07T09:00:19&#43;08:00">2026-11-07</time>
 </div>
 <a class="read-more" href="https://prosperairport.blog/posts/daily-2026-11-07-01-latency-test-timeout-but-browsing-works/" aria-label="阅读测速一直超时，网页却正常：先查测试地址">继续行读 <span aria-hidden="true">↗</span>
-</a>
-</div>
-</div>
-</article><article class="article-card landscape-entry">
-<div class="trail-waypoint" aria-hidden="true">
-<span class="card-index">
-</span>
-</div>
-<div class="trail-story">
-<div class="entry-categories"><a class="card-category" href="https://prosperairport.blog/categories/proxy-client-guides/">客户端教程</a></div>
-<h2>
-<a href="https://prosperairport.blog/posts/daily-2026-11-03-01-direct-mode-still-shows-connections/">切到直连后，为什么客户端里还有访问记录？</a></h2>
-<p class="card-summary">直连模式仍有访问记录，并不一定是切换失败。用两条简单路径解释本机处理与机场节点的区别，再按新请求的时间、目标和实际出口核对结果。</p>
-<div class="trail-footer">
-<div class="card-meta">
-<span>阿旺</span>
-<time datetime="2026-11-03T09:01:08&#43;08:00">2026-11-03</time>
-</div>
-<a class="read-more" href="https://prosperairport.blog/posts/daily-2026-11-03-01-direct-mode-still-shows-connections/" aria-label="阅读切到直连后，为什么客户端里还有访问记录？">继续行读 <span aria-hidden="true">↗</span>
 </a>
 </div>
 </div>
